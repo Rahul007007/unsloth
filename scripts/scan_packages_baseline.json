@@ -1324,6 +1324,132 @@
       "check": "Advanced obfuscation (marshal/compile/zlib) + exec/eval",
       "severity": "HIGH",
       "evidence": "Obfusc: L836: code = compile(module, \"<werkzeug routing>\", \"exec\")\nExec: L736: exec(code, globs, locs)"
+    },
+    {
+      "package": "pandas",
+      "file": "pandas/tests/io/test_pickle.py",
+      "check": "Creates archive with sensitive data AND makes network calls",
+      "severity": "CRITICAL",
+      "evidence": "Archive: L270: with tarfile.open(dest_path, mode=\"w\") as tar: | Network: L502: monkeypatch.setattr(\"urllib.request.urlopen\", mock_urlopen_read)"
+    },
+    {
+      "package": "unsloth-zoo",
+      "file": "tests/test_mlx_save_export_regressions.py",
+      "check": "Writes to /tmp and executes (staged dropper)",
+      "severity": "CRITICAL",
+      "evidence": "L164: temporary_location=\"/tmp/ignored\","
+    },
+    {
+      "package": "numpy",
+      "file": "numpy/distutils/misc_util.py",
+      "check": "Advanced obfuscation (marshal/compile/zlib) + exec/eval",
+      "severity": "HIGH",
+      "evidence": "Obfusc: L164: __import__(caller_name) | Exec: L157: caller_file = eval('__file__', frame.f_globals, frame.f_locals) | L163: caller_name = eval('__name__', frame.f_globals, frame.f_locals) | L847: caller_instance = eval('self', f.f_globals, "
+    },
+    {
+      "package": "scipy",
+      "file": "scipy/_lib/array_api_compat/torch/__init__.py",
+      "check": "Advanced obfuscation (marshal/compile/zlib) + exec/eval",
+      "severity": "HIGH",
+      "evidence": "Obfusc: L18: __import__(__package__ + '.linalg') | L20: __import__(__package__ + '.fft') | Exec: L12: exec(n + ' = torch.' + n)"
+    },
+    {
+      "package": "unsloth-zoo",
+      "file": "tests/test_mlx_trainer_internals.py",
+      "check": "Advanced obfuscation (marshal/compile/zlib) + exec/eval",
+      "severity": "HIGH",
+      "evidence": "Obfusc: L430: assert ppl == pytest.approx(__import__(\"math\").exp(2.5)) | Exec: L408: def eval(self):"
+    },
+    {
+      "package": "pip",
+      "file": "pip/_vendor/distlib/util.py",
+      "check": "Reverse shell / bind shell pattern",
+      "severity": "CRITICAL",
+      "evidence": "L16: import socket"
+    },
+    {
+      "package": "pip",
+      "file": "pip/_vendor/distlib/util.py",
+      "check": "Creates archive with sensitive data AND makes network calls",
+      "severity": "CRITICAL",
+      "evidence": "Archive: L1258: archive = tarfile.open(archive_filename, mode) | Network: L932: resp = urlopen(url) | L1464: sock = socket.create_connection((self.host, self.port), self.timeout)"
+    },
+    {
+      "package": "pip",
+      "file": "pip/_vendor/pygments/formatters/__init__.py",
+      "check": "Downloads and executes remote code",
+      "severity": "CRITICAL",
+      "evidence": "L103: exec(f.read(), custom_namespace)"
+    },
+    {
+      "package": "pip",
+      "file": "pip/_vendor/pygments/lexers/__init__.py",
+      "check": "Downloads and executes remote code",
+      "severity": "CRITICAL",
+      "evidence": "L154: exec(f.read(), custom_namespace)"
+    },
+    {
+      "package": "pip",
+      "file": "pip/_vendor/rich/ansi.py",
+      "check": "Reverse shell / bind shell pattern",
+      "severity": "CRITICAL",
+      "evidence": "L229: pty.spawn(sys.argv[1:], read)"
+    },
+    {
+      "package": "pip",
+      "file": "pip/_vendor/rich/console.py",
+      "check": "Reverse shell / bind shell pattern",
+      "severity": "CRITICAL",
+      "evidence": "L2024: os.dup2(devnull, sys.stdout.fileno())"
+    },
+    {
+      "package": "pip",
+      "file": "pip/_vendor/urllib3/response.py",
+      "check": "Enumerates filesystem AND makes network calls",
+      "severity": "CRITICAL",
+      "evidence": "FS: L551: if retries is not None and retries.history: | Network: L13: from http.client import HTTPMessage as _HttplibHTTPMessage | L14: from http.client import HTTPResponse as _HttplibHTTPResponse | L1387: \"Body should be http.client.HTTPRe"
+    },
+    {
+      "package": "pip",
+      "file": "pip/_vendor/urllib3/util/ssl_.py",
+      "check": "Harvests environment variables/secrets AND makes network calls",
+      "severity": "CRITICAL",
+      "evidence": "Env: L368: sslkeylogfile = os.path.expandvars(os.environ.get(\"SSLKEYLOGFILE\")) | Network: L379: sock: socket.socket, | L397: sock: socket.socket, | L414: sock: socket.socket,"
+    },
+    {
+      "package": "pip",
+      "file": "pip/_vendor/pkg_resources/__init__.py",
+      "check": "Advanced obfuscation (marshal/compile/zlib) + exec/eval",
+      "severity": "HIGH",
+      "evidence": "Obfusc: L427: __import__(moduleOrReq) | L1713: code = compile(source, script_filename, 'exec') | L1724: script_code = compile(script_text, script_filename, 'exec') | Exec: L1714: exec(code, namespace, namespace) | L1725: exec(script_code, n"
+    },
+    {
+      "package": "pip",
+      "file": "pip/_vendor/pygments/formatters/__init__.py",
+      "check": "Advanced obfuscation (marshal/compile/zlib) + exec/eval",
+      "severity": "HIGH",
+      "evidence": "Obfusc: L38: mod = __import__(module_name, None, None, ['__all__']) | Exec: L103: exec(f.read(), custom_namespace)"
+    },
+    {
+      "package": "pip",
+      "file": "pip/_vendor/pygments/lexers/__init__.py",
+      "check": "Advanced obfuscation (marshal/compile/zlib) + exec/eval",
+      "severity": "HIGH",
+      "evidence": "Obfusc: L45: mod = __import__(module_name, None, None, ['__all__']) | Exec: L154: exec(f.read(), custom_namespace)"
+    },
+    {
+      "package": "protobuf",
+      "file": "protobuf-3.19.6-py3.10-nspkg.pth",
+      "check": ".pth has advanced obfuscation (marshal/compile/zlib/__import__)",
+      "severity": "CRITICAL",
+      "evidence": "L1: import sys, types, os;has_mfs = sys.version_info > (3, 5);p = os.path.join(sys._getframe(1).f_locals['sitedir'], *('google',));importlib = has_mfs and __import_..."
+    },
+    {
+      "package": "protobuf",
+      "file": "protobuf-3.19.6-py3.10-nspkg.pth",
+      "check": "Unusually large executable .pth (539 bytes)",
+      "severity": "HIGH",
+      "evidence": "1 import line(s) in 539-byte .pth file"
     }
   ]
 }
