@@ -2925,12 +2925,23 @@ def fast_inference_setup(model_name, model_config):
     if not is_vLLM_available():
         logger.warning_once("Unsloth: vLLM is not installed! Will use Unsloth inference!")
         fast_inference = False
-    from unsloth_zoo.vllm_utils import (
-        patch_vllm,
-        vllm_dynamic_quant_supported,
-    )
-
-    patch_vllm()
+    try:
+        from unsloth_zoo.vllm_utils import (
+            patch_vllm,
+            vllm_dynamic_quant_supported,
+        )
+        patch_vllm()
+    except Exception as e:
+        # vLLM may be importable as a package but fail at import time due to a broken
+        # native environment (e.g. `ImportError: libcudart.so.13` when vLLM was built
+        # against a different CUDA / PyTorch version than the one installed). In that
+        # case fall back to Unsloth inference instead of hard-crashing from_pretrained.
+        logger.warning_once(
+            f"Unsloth: vLLM failed to import ({type(e).__name__}: {e}).\n"
+            "Will use Unsloth inference instead. To enable fast inference, reinstall vLLM "
+            "so it matches your installed CUDA / PyTorch version."
+        )
+        return False, model_name
     if model_name.endswith("unsloth-bnb-4bit"):
         if not vllm_dynamic_quant_supported(model_name, model_config):
             # Instead use -bnb-4bit variant
